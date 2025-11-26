@@ -1,19 +1,19 @@
-# GPTNT: A System-Level Distributed MoE Dataset
+# GPTTopology: A System-Level Distributed MoE Dataset
 
-**GPTNT** is a unified, large-scale benchmark dataset designed for researching **Distributed Mixture-of-Experts (MoE)** systems. It integrates real-world LLM service traces with realistic network topologies to facilitate system-level experiments on routing, scheduling, and resource allocation.
+**GPTTopology** is a unified, large-scale benchmark dataset designed for researching **Distributed Mixture-of-Experts (MoE)** systems. It integrates real-world LLM service traces with realistic network topologies to facilitate system-level experiments on routing, scheduling, and resource allocation.
 
 ---
 
-## 📖 Introduction & Contribution
+## Introduction & Contribution
 
-We constructed **GPTNT** by deeply coupling real-world LLM production workloads (BurstGPT) with physical network topologies.
+We constructed **GPTTopology** by deeply coupling real-world LLM production workloads (BurstGPT) with physical network topologies.
 
 > **Core Contribution:**
 > We propose a **"Fidelity-preserving Spatio-Temporal Alignment"** technique to fuse heterogeneous data sources. By retaining the authentic arrival patterns, session contexts, and long-tail failure distributions from the original traces, we synthesize complex inference tasks with multi-step dependencies and map them precisely into physical network coordinates.
 >
 > GPTNT covers **three hierarchical topological scales** (Small/25-node, Medium/50-node, Large/150-node). It contains over **5.3 million real request records** and dynamically generated multimodal workflows, providing a highly reproducible environment for evaluating MoE routing strategies under realistic tail-latency and quality constraints.
 
-## 📂 Repository Structure
+## Repository Structure
 
 The dataset is organized into three distinct clusters to support **Weak Scaling** experiments. Each cluster acts as an independent experimental environment.
 
@@ -35,7 +35,7 @@ GPTNT/
 └── README.md
 ```
 
-## 📊 Data Schema
+## Data Schema
 
 ### 1. The "Skeleton" 
 
@@ -68,7 +68,7 @@ GPTNT/
     *   **Role**: Provides historical context for RL agents.
     *   **Usage**: Use `SessionID` from `request_log` to join this table. It reveals if a user is "bursty", "error-prone", or "long-running", allowing the MoE router to make context-aware decisions (e.g., session affinity).
 
-## 🚀 Getting Started: Reinforcement Learning
+## Getting Started: Reinforcement Learning
 
 This dataset is ready-to-use for RL environments.
 
@@ -102,12 +102,13 @@ task = train_tasks.iloc[0]
 print(f"Task {task['TaskID']} requires: {task['RequiredModelTypes']}")
 ```
 
-## 📜 License
+## License
 
 This dataset combines public trace data and topology data. Please refer to the original licenses of **BurstGPT** and the topology sources.
 
-## 🔗 Citation
+## Citation
 
-If you use GPTNT in your research, please cite:
+If you use GPTTopology in your research, please cite:
 
 [Placeholder for your paper citation]
+
